@@ -1,0 +1,3 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Contact" };
+export default function Contact(){return <main className="simple-page"><div className="section-kicker">SAY HELLO</div><h1>Have a useful <em>idea?</em></h1><p>Have a correction, a topic suggestion, or a question about something we published? We welcome thoughtful feedback.</p><p>For launch, replace this placeholder with an email address that you actively monitor.</p><a className="button-primary" href="mailto:hello@technestdaily.example">Email the editorial team ↗</a><p className="small-note">Replace hello@technestdaily.example before publishing.</p></main>}
