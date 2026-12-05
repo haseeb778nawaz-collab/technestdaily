@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { posts, categories } from "@/lib/posts";
 import { AdSlot } from "@/components/ad-slot";
+import { HomepageAdScripts } from "@/components/homepage-ad-scripts";
 
 export default function Home() {
   const featured = posts.find(p => p.featured) || posts[0];
   const latest = posts.filter(p => p.slug !== featured.slug);
   return <main>
+    <HomepageAdScripts />
     <section className="hero-shell"><div className="hero-grid">
       <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line"/> THE DIGITAL FIELD GUIDE <span className="eyebrow-dot">●</span> EST. 2026</div>
         <h1>Make tech work<br/><em>better for you.</em></h1>
@@ -24,10 +26,33 @@ export default function Home() {
 
     <div className="content-wrap ad-wrap"><AdSlot name="Homepage in-content banner" /></div>
 
+<section className="content-wrap smartlink-section">
+  <div className="smartlink-card">
+    <div>
+      <span className="section-kicker">SPONSORED</span>
+      <h2>Discover something <em>useful.</em></h2>
+      <p>
+        Explore this sponsored link for additional online resources and offers.
+      </p>
+    </div>
+    <a
+      href="https://arwf.org/4/0090ddf7fac8b4176844be736d4f85a7"
+      target="_blank"
+      rel="sponsored nofollow noopener noreferrer"
+      className="button-primary"
+    >
+      Explore partner offer ↗
+    </a>
+  </div>
+</section>
+
+
     <section className="latest-section content-wrap" id="latest"><div className="section-heading"><div><div className="section-kicker">THE LATEST</div><h2>Fresh from the <em>nest.</em></h2></div><span className="section-index">02 / NEW STORIES</span></div>
       <div className="post-grid">{latest.map((p,i)=><article className="post-card" key={p.slug}><Link href={`/blog/${p.slug}`}><div className="post-image" style={{backgroundImage:`url(${p.image})`}}><span className="post-count">0{i+2}</span></div><div className="post-meta"><span>{p.category}</span><i/> {p.read}</div><h3>{p.title}</h3><p>{p.excerpt}</p><span className="read-link">Read story <b>↗</b></span></Link></article>)}</div>
     </section>
-
+<div className="content-wrap ad-wrap">
+  <AdSlot name="Homepage native banner" />
+</div>
     <section className="newsletter-band"><div className="newsletter-inner"><div><div className="section-kicker">A LITTLE MORE CLARITY</div><h2>Good tech advice.<br/><em>No unnecessary noise.</em></h2></div><p>Bookmark TechNest Daily and come back whenever you need a clear answer, a useful idea, or a practical fix.</p><a href="#latest" className="button-light">Find your next read ↗</a></div></section>
   </main>;
 }
